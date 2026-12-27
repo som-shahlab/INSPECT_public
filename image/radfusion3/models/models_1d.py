@@ -101,9 +101,8 @@ class RNNSequentialEncoder(nn.Module):
         )
 
     def forward(self, x):
-        x = x.transpose(0, 1)
-        x, _ = self.rnn(x)  # (Slice, Batch, Feature)
-        x = x.transpose(0, 1)  # (Batch, Slice, Feature)
+        # batch_first=True: each study is a sequence of slices.
+        x, _ = self.rnn(x)  # (Batch, Slice, Feature)
         return x
 
 
